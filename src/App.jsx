@@ -10,28 +10,28 @@ const PROJECTS = [
     subtitle: 'Intelligent Data Pipeline',
     desc: 'Eliminates manual data wrangling utilizing LLM-assisted reasoning and RLHF feedback to handle anomalies dynamically.',
     tags: ['FastAPI', 'LLM', 'RLHF'],
-    link: 'https://github.com/agrawalayush29'
+    link: 'https://github.com/agrawalayush29/AutoCleanML'
   },
   {
     title: 'Clone Detect',
     subtitle: 'Semantic Code Analyzer',
     desc: 'Robust analyzer using CodeBERT embeddings bridging logical and semantic code clones that bypass traditional AST methods.',
     tags: ['Transformers', 'CodeBERT', 'Flask'],
-    link: 'https://github.com/agrawalayush29'
+    link: 'https://github.com/agrawalayush29/Code-Clone-Detection'
   },
   {
     title: 'AI Scheduler',
     subtitle: 'OS Resource Optimization',
-    desc: 'Imitation learning agent achieving near-perfect CPU utilization by combining multiple OS heuristics in a simulated environment.',
+    desc: 'Random forest that learns CPU scheduling from shortest remaining time first, with an average wait within 5% of it on unseen simulated workloads.',
     tags: ['Imitation Learning', 'Python'],
-    link: 'https://github.com/agrawalayush29'
+    link: 'https://github.com/agrawalayush29/AI-CPU-SCHEDULER'
   },
   {
     title: "Parkinson's App",
     subtitle: 'Biomedical ML Web Platform',
     desc: 'High-accuracy SVM prediction interface utilizing biomedical voice recording datasets for early-warning diagnostic mechanisms.',
     tags: ['SVM', 'Flask', 'Sklearn'],
-    link: 'https://github.com/agrawalayush29'
+    link: 'https://github.com/agrawalayush29/Parkinsons-Disease-Prediction-Using-ML'
   }
 ];
 
