@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <defs>
-    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#6c63ff"/>
-      <stop offset="100%" style="stop-color:#00d4ff"/>
-    </linearGradient>
-  </defs>
-  <rect width="100" height="100" rx="20" fill="#0a0a0f"/>
-  <text x="50" y="68" font-family="sans-serif" font-size="56" font-weight="700" fill="url(#g)" text-anchor="middle">A</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#07142e"/><g fill="#7db4ff"><circle cx="32" cy="14" r="5"/><circle cx="25" cy="27" r="5"/><circle cx="39" cy="27" r="5"/><circle cx="18" cy="40" r="5"/><circle cx="46" cy="40" r="5"/><circle cx="11" cy="53" r="5"/><circle cx="53" cy="53" r="5"/></g><circle cx="32" cy="40" r="5" fill="#ff7452"/></svg>
