@@ -2,6 +2,18 @@ import { useEffect, useRef } from 'react'
 
 // Data points that start scattered and settle into an ordered grid.
 // Points near the left edge stay loose, so the still frame tells the same story.
+const from = [31, 85, 224] // --blue
+const to = [169, 204, 255] // --sky
+const shades = Array.from({ length: 14 }, (_, i) =>
+  `rgb(${from.map((c, k) => Math.round(c + ((to[k] - c) * i) / 13)).join(' ')})`)
+const coral = '#ff7452'
+
+// Fold stray points back inside, so none pile up along an edge.
+const fold = (v, max) => {
+  const a = Math.abs(v - 8) + 8
+  return a > max - 8 ? 2 * (max - 8) - a : a
+}
+
 const rand = (n) => {
   const s = Math.sin(n * 127.1) * 43758.5453
   return s - Math.floor(s)
@@ -20,6 +32,8 @@ export default function HeroField() {
     let h = 0
     let frame = 0
     let start = 0
+    let last = 0
+    let visible = true
 
     const layout = () => {
       w = canvas.clientWidth
@@ -38,18 +52,17 @@ export default function HeroField() {
           const u = c / cols
           const v = r / rows
           const loose = Math.max(0, 1 - u / 0.62) ** 1.3
-          if (rand(i + 9) < loose * 0.72) continue
+          if ((r + 1) * gap > h || rand(i + 9) < loose * 0.72) continue
           const wave = Math.sin(u * 7.5 + v * 3.2) * 0.5 + Math.sin(v * 8 - u * 4.5) * 0.5
-          const tx = c * gap + (rand(i) - 0.5) * loose * 150
-          const ty = r * gap + (rand(i + 5) - 0.5) * loose * 150
+          const tx = fold((c + 0.5) * gap + (rand(i) - 0.5) * loose * 150, w + 2 * gap)
+          const ty = fold((r + 0.5) * gap + (rand(i + 5) - 0.5) * loose * 150, h)
           points.push({
             tx,
             ty,
             x: still ? tx : tx + (rand(i + 2) - 0.5) * 520,
             y: still ? ty : ty + (rand(i + 3) - 0.5) * 520,
             size: gap * (0.07 + 0.3 * ((wave + 1) / 2) ** 1.6) * (1 - loose * 0.45),
-            tone: (wave + 1) / 2,
-            odd: rand(i + 7) > 0.982,
+            fill: rand(i + 7) > 0.982 ? coral : shades[Math.round(((wave + 1) / 2) * 13)],
             delay: u * 500 + rand(i + 4) * 500,
           })
         }
@@ -58,6 +71,9 @@ export default function HeroField() {
 
     const draw = (now) => {
       if (!start) start = now
+      // Ease by elapsed time, so the speed is the same on 60 Hz and 120 Hz screens.
+      const ease = 1 - Math.exp(-Math.min(now - last, 50) / 270)
+      last = now
       let moving = false
       ctx.clearRect(0, 0, w, h)
       for (const p of points) {
@@ -75,20 +91,22 @@ export default function HeroField() {
           p.x = p.tx
           p.y = p.ty
         } else if (now - start > p.delay) {
-          p.x += (gx - p.x) * 0.06
-          p.y += (gy - p.y) * 0.06
+          p.x += (gx - p.x) * ease
+          p.y += (gy - p.y) * ease
         }
         if (Math.abs(gx - p.x) + Math.abs(gy - p.y) > 0.2) moving = true
         ctx.beginPath()
-        ctx.arc(p.x, p.y, p.odd ? Math.max(p.size, 4.5) : p.size, 0, 6.2832)
-        ctx.fillStyle = p.odd ? '#ff7452' : `hsl(${221 - p.tone * 8} 92% ${34 + p.tone * 42}%)`
+        ctx.arc(p.x, p.y, p.fill === coral ? Math.max(p.size, 4.5) : p.size, 0, 6.2832)
+        ctx.fillStyle = p.fill
         ctx.fill()
       }
-      frame = moving && !still ? requestAnimationFrame(draw) : 0
+      frame = moving && visible && !still ? requestAnimationFrame(draw) : 0
     }
 
     const wake = () => {
-      if (!frame) frame = requestAnimationFrame(draw)
+      if (frame || !visible) return
+      last = performance.now()
+      frame = requestAnimationFrame(draw)
     }
     const move = (e) => {
       if (still || e.pointerType === 'touch') return
@@ -103,10 +121,16 @@ export default function HeroField() {
       wake()
     })
     resize.observe(canvas)
+    const watch = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      wake()
+    })
+    watch.observe(canvas)
     addEventListener('pointermove', move)
     return () => {
       cancelAnimationFrame(frame)
       resize.disconnect()
+      watch.disconnect()
       removeEventListener('pointermove', move)
     }
   }, [])

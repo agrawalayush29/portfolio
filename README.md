@@ -16,4 +16,6 @@ npm run dev
 - `src/HeroField.jsx`: the animated data points at the top
 - `src/visuals.jsx`: the picture for each project
 - `src/styles.css`: colours, type and layout
+- `public/fonts/`: the typefaces, with their licenses
+- `404.html`: the page for broken links
 - `public/Ayush-Agrawal-Resume.pdf`: the resume behind the "View resume" button

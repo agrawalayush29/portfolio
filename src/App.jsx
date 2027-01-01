@@ -5,28 +5,39 @@ import { featured, figures, jobs, links, projects, skills } from './data.js'
 
 const out = { target: '_blank', rel: 'noreferrer' }
 
-function CopyEmail() {
-  const [label, setLabel] = useState('Copy address')
+function Contact() {
+  const [status, setStatus] = useState('')
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(links.email)
-      setLabel('Copied')
+      setStatus('Email address copied.')
     } catch {
-      setLabel('Copy failed, select it above')
+      setStatus('Your browser blocked copying. Select the address above instead.')
     }
-    setTimeout(() => setLabel('Copy address'), 2500)
   }
-  return <button type="button" className="btn line" onClick={copy} aria-live="polite">{label}</button>
+  return (
+    <>
+      <div className="actions">
+        <button type="button" className="btn solid" onClick={copy}>Copy address</button>
+        <a className="btn line" href={links.resume} {...out}>Resume</a>
+        <a className="btn line" href={links.linkedin} {...out}>LinkedIn</a>
+        <a className="btn line" href={links.github} {...out}>GitHub</a>
+      </div>
+      <p className="status small" role="status">{status}</p>
+    </>
+  )
 }
 
 function Project({ id, title, text, stack, code }) {
   return (
     <article className={`project ${id}-card`}>
       <ProjectVisual id={id} />
-      <h3>{title}</h3>
-      <p>{text}</p>
-      <p className="stack">{stack}</p>
-      <a href={code} {...out} aria-label={`${title} code on GitHub`}>View code</a>
+      <div className="text">
+        <h3>{title}</h3>
+        <p>{text}</p>
+        <p className="small soft">{stack}</p>
+        <a href={code} {...out} aria-label={`View ${title} code on GitHub`}>View code</a>
+      </div>
     </article>
   )
 }
@@ -37,7 +48,7 @@ export default function App() {
       <a className="skip" href="#work">Skip to projects</a>
       <header className="hero" id="top">
         <HeroField />
-        <nav aria-label="Main">
+        <nav className="cols" aria-label="Main">
           <a className="name" href="#top">Ayush Agrawal</a>
           <div>
             <a href="#work">Projects</a>
@@ -58,41 +69,45 @@ export default function App() {
       </header>
 
       <main>
-        <section className="figures band" aria-label="Highlights">
+        <section className="figures band cols" aria-label="Highlights">
           {figures.map((f) => <p key={f.value}><b>{f.value}</b>{f.text}</p>)}
         </section>
 
-        <section className="band" id="work">
-          <h2>Projects</h2>
-          <article className="featured">
-            <div>
-              <h3>{featured.title}</h3>
-              <p className="lead">{featured.text}</p>
-              <p>{featured.role}</p>
-              <p className="stack">{featured.stack}</p>
-              <div className="actions">
-                <a className="btn dark" href={featured.demo} {...out}>Watch the demo</a>
-                <a className="btn ink" href={featured.code} {...out}>View code</a>
-              </div>
+        <section className="band cols featured" id="work" aria-label="Featured project">
+          <div>
+            <h2>{featured.title}</h2>
+            <p className="lead">{featured.text}</p>
+            <p>{featured.role}</p>
+            <p className="small">{featured.stack}</p>
+            <div className="actions">
+              <a className="btn dark" href={featured.demo} {...out}>Watch the demo</a>
+              <a className="btn ink" href={featured.code} {...out}>View code</a>
             </div>
-            <Recipe />
-          </article>
-          <div className="grid">{projects.map((p) => <Project key={p.id} {...p} />)}</div>
+          </div>
+          <Recipe />
+        </section>
+
+        <section className="band cols grid" aria-labelledby="more">
+          <h2 id="more">More projects</h2>
+          {projects.map((p) => <Project key={p.id} {...p} />)}
         </section>
 
         <section className="band jobs" id="experience">
           <h2>Experience</h2>
           {jobs.map((j) => (
-            <article key={j.when}>
-              <p className="when">{j.when}</p>
-              <div><h3>{j.company}</h3><p>{j.role}</p></div>
+            <article className="cols" key={j.when}>
+              <div>
+                <p className="when">{j.when}</p>
+                <h3>{j.company}</h3>
+                <p>{j.role}</p>
+              </div>
               <ul>{j.points.map((x) => <li key={x}>{x}</li>)}</ul>
             </article>
           ))}
         </section>
 
-        <section className="band paper" id="research">
-          <h2>Hybrid Code Clone Detection Using Multi-Technique Analysis</h2>
+        <section className="band cols paper" id="research">
+          <h2>Hybrid Code Clone Detection Using <span className="whole">Multi-Technique</span> Analysis</h2>
           <div>
             <p className="lead">A paper on finding code that does the same job even when it is written differently, by combining textual, token-based, structural and semantic analysis.</p>
             <p>Presented at IC3 2026, the 18th International Conference on Contemporary Computing, in August 2026. IEEE Xplore publication is pending.</p>
@@ -100,30 +115,35 @@ export default function App() {
           </div>
         </section>
 
-        <section className="band about" id="skills">
+        <section className="band cols about" id="skills">
           <div>
             <h2>Skills</h2>
-            <dl>{skills.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+            {skills.map(([k, v]) => <div className="entry" key={k}><h3>{k}</h3><p>{v}</p></div>)}
           </div>
           <div>
-            <h2>Education and leadership</h2>
-            <h3>B.Tech, Computer Science and Engineering</h3>
-            <p>Jaypee Institute of Information Technology, Noida. Expected June 2027.</p>
-            <h3>µCR, The Robotics Hub</h3>
-            <p>Senior advisor in 2026–27, mentoring team leads and members. As technical head in 2025–26, I led a 40-member technical team within a 120-member club.</p>
+            <h2>Background</h2>
+            <div className="entry">
+              <h3>B.Tech, Computer Science and Engineering</h3>
+              <p>Jaypee Institute of Information Technology, Noida. Expected June 2027.</p>
+            </div>
+            <div className="entry">
+              <h3>Senior advisor, µCR robotics hub, 2026 to 2027</h3>
+              <p>Mentoring team leads and members in design and problem-solving.</p>
+            </div>
+            <div className="entry">
+              <h3>Technical head, µCR robotics hub, 2025 to 2026</h3>
+              <p>Led a 40-member technical team within a 120-member club.</p>
+            </div>
           </div>
         </section>
       </main>
 
-      <footer className="band" id="contact">
+      <footer className="band cols" id="contact">
         <h2>Hiring? I’d like to hear from you.</h2>
-        <a className="mail" href={`mailto:${links.email}`}>{links.email}</a>
-        <p>I’m looking for AI/ML, generative AI, data and software engineering roles. Based in Pune and Noida, and open to remote, hybrid, on-site and relocation.</p>
-        <div className="actions">
-          <CopyEmail />
-          <a className="btn line" href={links.resume} {...out}>Resume</a>
-          <a className="btn line" href={links.linkedin} {...out}>LinkedIn</a>
-          <a className="btn line" href={links.github} {...out}>GitHub</a>
+        <div>
+          <a className="mail" href={`mailto:${links.email}`}>{links.email}</a>
+          <p>I’m looking for AI/ML, generative AI, data and software engineering roles. Based in Pune and Noida, and open to remote, hybrid, on-site and relocation.</p>
+          <Contact />
         </div>
       </footer>
     </>

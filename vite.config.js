@@ -6,6 +6,7 @@ const host = globalThis.process?.env.VERCEL_PROJECT_PRODUCTION_URL
 const siteUrl = host ? `https://${host}` : ''
 
 export default defineConfig({
+  build: { rollupOptions: { input: ['index.html', '404.html'] } },
   plugins: [
     react(),
     {

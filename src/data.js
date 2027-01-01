@@ -87,7 +87,7 @@ export const jobs = [
     when: 'May to Jul 2026',
     points: [
       'Classified defects in a large, highly imbalanced automotive dataset using text embeddings with categorical and numerical features.',
-      'Trained a class-weighted XGBoost model that reached 96.12% test accuracy and 98% top-10 accuracy on subcategories.',
+      'Trained a class-weighted XGBoost model that reached 96.12% test accuracy on subcategories, with the right answer in its top 10 guesses 98% of the time.',
     ],
   },
   {
