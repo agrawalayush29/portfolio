@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import HeroField from './HeroField.jsx'
 import { ProjectVisual, Recipe } from './visuals.jsx'
-import { featured, figures, jobs, links, projects, skills } from './data.js'
+import { featured, glance, jobs, links, picks, projects, skills } from './data.js'
 
 const out = { target: '_blank', rel: 'noreferrer' }
 
@@ -30,7 +30,7 @@ function Contact() {
 
 function Project({ id, title, text, stack, code }) {
   return (
-    <article className={`project ${id}-card`}>
+    <article className={`project ${id}-card`} id={id}>
       <ProjectVisual id={id} />
       <div className="text">
         <h3>{title}</h3>
@@ -42,12 +42,31 @@ function Project({ id, title, text, stack, code }) {
   )
 }
 
+function Stage() {
+  const [shape, setShape] = useState(null)
+  return (
+    <div className="stage">
+      <HeroField shape={shape} />
+      <div className="choices" role="group" aria-label="Redraw the dots as a project">
+        {picks.map((p) => (
+          <button key={p.shape} type="button" aria-pressed={p.shape === shape} onClick={() => setShape(p.shape === shape ? null : p.shape)}>{p.name}</button>
+        ))}
+      </div>
+      <div className="stack" aria-live="polite">
+        <p className={shape ? '' : 'on'}>Pick a project and the data takes its shape.</p>
+        {picks.map((p) => (
+          <p key={p.shape} className={p.shape === shape ? 'on' : ''}>{p.line} <a href={p.to}>See project</a></p>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export default function App() {
   return (
     <>
       <a className="skip" href="#work">Skip to projects</a>
-      <header className="hero" id="top">
-        <HeroField />
+      <div className="bar">
         <nav className="cols" aria-label="Main">
           <a className="name" href="#top">Ayush Agrawal</a>
           <div>
@@ -57,6 +76,8 @@ export default function App() {
             <a href="#contact">Contact</a>
           </div>
         </nav>
+      </div>
+      <header className="hero cols" id="top">
         <div className="intro">
           <h1>I turn messy data into working AI systems.</h1>
           <p>I’m Ayush, a final-year computer science student at JIIT, Noida. I build machine learning and generative AI systems, and the Python backends that serve them.</p>
@@ -66,11 +87,16 @@ export default function App() {
           </div>
           <p className="open"><b>Open to work.</b> Full-time, internship, part-time or freelance. Graduating June 2027.</p>
         </div>
+        <Stage />
       </header>
 
       <main>
-        <section className="figures band cols" aria-label="Highlights">
-          {figures.map((f) => <p key={f.value}><b>{f.value}</b>{f.text}</p>)}
+        <section className="band cols glance" aria-labelledby="result">
+          <div>
+            <h2 id="result">At Tenneco, my defect classifier reached 96.12% accuracy on test data.</h2>
+            <p>Some defect types were very rare, so I also report macro F1, which weighs every type equally: 0.74.</p>
+          </div>
+          <div>{glance.map(([k, v]) => <div className="entry" key={k}><h3>{k}</h3><p>{v}</p></div>)}</div>
         </section>
 
         <section className="band cols featured" id="work" aria-label="Featured project">

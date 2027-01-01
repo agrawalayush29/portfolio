@@ -7,11 +7,21 @@ export const links = {
   resume: '/Ayush-Agrawal-Resume.pdf',
 }
 
-export const figures = [
-  { value: '96.12%', text: 'test accuracy classifying automotive defects at Tenneco, with 0.74 macro F1 on highly imbalanced data' },
-  { value: '4 roles', text: 'two internships and two freelance, since January 2026' },
-  { value: 'IC3 2026', text: 'research paper on code clone detection, accepted and presented' },
-  { value: '40 people', text: 'in the technical team I led at the college robotics hub' },
+// The buttons under the dots in the header. `shape` is a picture in shapes.js.
+export const picks = [
+  { shape: 'voice', name: 'Andaaz Se', line: 'Turns cooking recordings into recipes, and asks about vague amounts.', to: '#work' },
+  { shape: 'table', name: 'AutoCleanML', line: 'Finds and fixes the bad cells in a dataset, and explains each fix.', to: '#clean' },
+  { shape: 'code', name: 'Code Clone Detection', line: 'Spots code that does the same job, even when it is written differently.', to: '#clone' },
+  { shape: 'bars', name: 'AI CPU Scheduler', line: 'Keeps average wait within 5% of the algorithm it learned from.', to: '#cpu' },
+  { shape: 'tea', name: 'Desi-Scribe', line: 'Turns a product photo into an advertisement poster with a slogan.', to: '#poster' },
+  { shape: 'face', name: 'Deepfake Detection', line: 'Classifies images and short videos as real or fake.', to: '#fake' },
+]
+
+export const glance = [
+  ['Internships', 'Data analyst at Tenneco, and AI/ML at Sunfinity Technology Solutions'],
+  ['Freelance', 'Developer for Sunfinity, and LLM evaluator for DataAnnotation'],
+  ['Research', 'Paper on code clone detection, presented at IC3 2026'],
+  ['Leadership', 'Led the 40-member technical team at my college robotics hub'],
 ]
 
 export const featured = {

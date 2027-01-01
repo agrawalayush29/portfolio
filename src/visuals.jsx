@@ -23,7 +23,7 @@ export function Recipe() {
           <i key={i} className={Math.abs(i / 64 - at) < 0.07 ? 'hit' : ''} style={{ height: `${b}%` }} />
         ))}
       </div>
-      <div className="phrases" aria-live="polite">
+      <div className="stack" aria-live="polite">
         {phrases.map((x, i) => (
           <div key={x.said} className={i === active ? 'on' : ''}>
             <p className="said hang"><mark>{x.said}</mark> {x.rest}”</p>
@@ -104,7 +104,7 @@ function Cpu() {
 function Poster() {
   return (
     <div className="art poster">
-      <svg viewBox="0 0 320 250" role="img" aria-label="Drawing of a tea advertisement poster with a Hindi slogan">
+      <svg viewBox="66 4 196 242" role="img" aria-label="Drawing of a tea advertisement poster with a Hindi slogan">
         <defs>
           <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stopColor="var(--tan)" /><stop offset="1" stopColor="var(--coral)" /></linearGradient>
           <clipPath id="sheet"><rect x="78" y="16" width="164" height="218" rx="4" /></clipPath>
